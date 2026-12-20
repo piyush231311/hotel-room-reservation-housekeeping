@@ -2,16 +2,14 @@
 
 **Domain:** Hospitality
 
-## 1. Student and Project Details
+## 1. Team and Project Details
 
 | Field | Details |
 | --- | --- |
-| Group/Team/Batch Name | [Enter Group/Team/Batch name] |
-| Student Name | [Enter full name] |
-| Student ID / Register Number | [Enter ID] |
-| Project Title | 7. Hotel Room Reservation and Housekeeping System |
-| Course / Lab / Batch | [Enter details] |
-| Submission Date | [DD-MM-YYYY] |
+| Group / Team Name | **Group Number 4** |
+| Team Members & USNs | **Piyush Gupta** (`1BM25AI114`)<br>**Ritesh Kumar Vishwakarma** (`1BM25AI139`)<br>**Madhav S Undekhod** (`1BM26AI435`)<br>**Preetham CP** (`1BM25AI125`) |
+| Project Title | **7. Hotel Room Reservation and Housekeeping System** |
+| Course / Lab | **Java Skill Lab** |
 
 ## 2. Problem Statement and Proposed Solution
 
@@ -25,6 +23,48 @@
   - Reservation booking and date modification (with live date-range availability check)
   - Check-in / check-out status tracking
   - Housekeeping task and room readiness management
+
+## 2B. UX Design Process & Use Case Diagram
+
+### 5-Stage UX Design Process
+1. **Discover (Empathize & Audit):** Identified independent hotel pain points—double-bookings, unclear room status, and paper cleaning logs.
+2. **Define (Personas & IA):** Defined 3 user personas (Front-Desk Staff, Housekeeping Coordinator, Operations Manager), 5 core entities, and 6 Angular routes.
+3. **Ideate & Flow (Use Cases):** Modeled availability-first booking and 1-click check-out → auto-cleaning task workflows.
+4. **Prototype (UI System & Forms):** Built Bootstrap 5 layout with semantic status badges, reusable confirmation dialogs, and inline reactive form validation.
+5. **Validate (Test Live):** Verified 21/21 automated API scenarios and all 6 live Angular pages end-to-end against MySQL 8.4.3.
+
+### Use Case Diagram in UX Process
+
+```mermaid
+flowchart LR
+    FD([Front-Desk Staff])
+    OM([Operations Manager])
+    HK([Housekeeping Coordinator])
+
+    subgraph SYS["Hotel Room Reservation & Housekeeping System"]
+        UC1((View Operations Dashboard))
+        UC2((Register & Search Guests))
+        UC3((Book / Modify / Cancel Reservation))
+        UC4((Check Date-Range Availability))
+        UC5((Check-In / Check-Out Guest))
+        UC6((Auto-Create Cleaning Task))
+        UC7((Manage Room Types & Inventory))
+        UC8((Complete Cleaning -> Set READY))
+    end
+
+    FD --- UC1
+    FD --- UC2
+    FD --- UC3
+    FD --- UC5
+    OM --- UC1
+    OM --- UC7
+    HK --- UC1
+    HK --- UC6
+    HK --- UC8
+
+    UC3 -. "<<include>>" .-> UC4
+    UC5 -. "<<include>>" .-> UC6
+```
 
 ## 3. Webpage Design and Frontend Implementation
 
@@ -184,4 +224,6 @@ Automated end-to-end API verification executed on `http://127.0.0.1:8080/api`: *
 - [x] MySQL InnoDB schema, PK/FK/UK constraints, sample data, and Mermaid ER diagram included.
 - [x] Full CRUD implemented for all 5 entities with documented status and deletion rules.
 - [x] REST APIs verified end-to-end against MySQL (`21/21` pass) and Postman collection included.
-- [ ] Fill Student/Batch details in Section 1 and insert your UI/Postman/Workbench screenshots in Section 7.
+- [x] Team details (Group Number 4, all 4 members & USNs, Java Skill Lab) completed in Section 1 and Cover Page.
+- [x] UX Design Process and Use Case Diagram included.
+- [x] Styled PDF report (`Hotel_Room_Reservation_Housekeeping_Report.pdf`) with all 10 live screenshots generated.

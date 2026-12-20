@@ -4,6 +4,10 @@ Single-hotel operations web application built with **Angular**, **Spring Boot**,
 
 > Out of scope (by design): payment gateways, channel-manager integration, dynamic pricing, authentication/security, and multi-property support.
 
+**Public GitHub Repository:** https://github.com/piyush231311/hotel-room-reservation-housekeeping
+
+**Full Project Report (PDF):** [Hotel_Room_Reservation_Housekeeping_Report.pdf](Hotel_Room_Reservation_Housekeeping_Report.pdf)
+
 ## Project Structure
 
 ```

@@ -194,8 +194,9 @@ Postman collection: [hotel-reservation-api.postman_collection.json](file:///d:/s
 7. **API/backend:** Import `postman/hotel-reservation-api.postman_collection.json` in Postman and capture GET, POST, PUT, DELETE/409 responses.
 8. **Database:** Open `hotel_ops_db` in MySQL Workbench or CLI and show tables, rows, and FK constraints (output above).
 
-## 8. Source Code Structure
+## 8. Source Code Structure & GitHub Repository
 
+- **Public GitHub Repository:** https://github.com/piyush231311/hotel-room-reservation-housekeeping
 - `database/` — `schema.sql`, `sample-data.sql`, `er-diagram.md`
 - `backend/` — `pom.xml`, `application.properties`, 38 Java classes (`config`, `controller`, `dto`, `entity`, `enums`, `exception`, `repository`, `service`)
 - `frontend/` — Angular 22 + Bootstrap 5 (`package.json`, `angular.json`, `src/app/...`)

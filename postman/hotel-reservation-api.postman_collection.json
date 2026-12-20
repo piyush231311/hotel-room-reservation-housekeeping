@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "Hotel Room Reservation & Housekeeping API",
+    "description": "End-to-end Postman collection for the Hotel Room Reservation and Housekeeping System (Spring Boot + MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "roomTypeId", "value": "1" },
+    { "key": "roomId", "value": "1" },
+    { "key": "guestId", "value": "1" },
+    { "key": "reservationId", "value": "1" },
+    { "key": "taskId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/dashboard/summary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Types",
+      "item": [
+        {
+          "name": "List Room Types",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/room-types" }
+        },
+        {
+          "name": "Get Room Type by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/room-types/{{roomTypeId}}" }
+        },
+        {
+          "name": "Create Room Type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"typeName\": \"Junior Suite\",\n  \"description\": \"Corner room with lounge corner and king bed.\",\n  \"baseRate\": 5400.00,\n  \"maxOccupancy\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/room-types"
+          }
+        },
+        {
+          "name": "Update Room Type",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"typeName\": \"Junior Suite Updated\",\n  \"description\": \"Corner room with lounge area, king bed, and balcony.\",\n  \"baseRate\": 5800.00,\n  \"maxOccupancy\": 3\n}"
+            },
+            "url": "{{baseUrl}}/api/room-types/{{roomTypeId}}"
+          }
+        },
+        {
+          "name": "Delete Room Type",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/room-types/{{roomTypeId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Rooms & Availability",
+      "item": [
+        {
+          "name": "List Rooms",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/rooms" }
+        },
+        {
+          "name": "Check Room Availability",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/availability?from=2026-12-25&to=2026-12-28"
+          }
+        },
+        {
+          "name": "Get Room by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/rooms/{{roomId}}" }
+        },
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomNumber\": \"401\",\n  \"floor\": 4,\n  \"roomTypeId\": 1,\n  \"roomStatus\": \"READY\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/rooms"
+          }
+        },
+        {
+          "name": "Update Room",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomNumber\": \"401\",\n  \"floor\": 4,\n  \"roomTypeId\": 1,\n  \"roomStatus\": \"CLEANING\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}"
+          }
+        },
+        {
+          "name": "Deactivate Room",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}/active?active=false"
+          }
+        },
+        {
+          "name": "Delete Room",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/rooms/{{roomId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Guests",
+      "item": [
+        {
+          "name": "Search Guests",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/guests?search=" }
+        },
+        {
+          "name": "Get Guest by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/guests/{{guestId}}" }
+        },
+        {
+          "name": "Create Guest",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ananya Verma\",\n  \"phone\": \"+91-9876543210\",\n  \"email\": \"ananya.verma@example.com\",\n  \"address\": \"22 Park Street, Kolkata\",\n  \"identityType\": \"PASSPORT\",\n  \"identityReference\": \"P-99112233\"\n}"
+            },
+            "url": "{{baseUrl}}/api/guests"
+          }
+        },
+        {
+          "name": "Update Guest",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestCode\": \"GST-100001\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": \"+91-9820011199\",\n  \"email\": \"aarav.mehta@example.com\",\n  \"address\": \"18 MG Road, Bengaluru\",\n  \"identityType\": \"AADHAAR\",\n  \"identityReference\": \"AAD-4421-8890-1122\"\n}"
+            },
+            "url": "{{baseUrl}}/api/guests/{{guestId}}"
+          }
+        },
+        {
+          "name": "Delete Guest",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/guests/{{guestId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Reservations & Workflow",
+      "item": [
+        {
+          "name": "List Reservations",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations" }
+        },
+        {
+          "name": "Get Reservation by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/{{reservationId}}" }
+        },
+        {
+          "name": "Create Valid Reservation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestId\": 1,\n  \"roomId\": 1,\n  \"checkInDate\": \"2026-12-25\",\n  \"checkOutDate\": \"2026-12-28\",\n  \"guestCount\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations"
+          }
+        },
+        {
+          "name": "Create Overlapping Reservation (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestId\": 2,\n  \"roomId\": 1,\n  \"checkInDate\": \"2026-12-26\",\n  \"checkOutDate\": \"2026-12-29\",\n  \"guestCount\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations"
+          }
+        },
+        {
+          "name": "Update Reservation Dates",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestId\": 1,\n  \"roomId\": 1,\n  \"checkInDate\": \"2026-12-25\",\n  \"checkOutDate\": \"2026-12-30\",\n  \"guestCount\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations/{{reservationId}}"
+          }
+        },
+        {
+          "name": "Check In Reservation",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/reservations/{{reservationId}}/check-in" }
+        },
+        {
+          "name": "Check Out Reservation (Creates Cleaning Task)",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/reservations/{{reservationId}}/check-out" }
+        },
+        {
+          "name": "Cancel Reservation",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/reservations/{{reservationId}}/cancel" }
+        },
+        {
+          "name": "Delete Reservation",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/reservations/{{reservationId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Housekeeping Tasks",
+      "item": [
+        {
+          "name": "List Housekeeping Tasks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/housekeeping-tasks" }
+        },
+        {
+          "name": "Get Task by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/housekeeping-tasks/{{taskId}}" }
+        },
+        {
+          "name": "Create Housekeeping Task",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": 1,\n  \"reservationId\": null,\n  \"taskDate\": \"2026-12-20\",\n  \"taskType\": \"ROUTINE_CLEANING\",\n  \"assignedTo\": \"Meena Rao\",\n  \"taskStatus\": \"PENDING\",\n  \"remarks\": \"Daily freshen-up and towel replacement.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/housekeeping-tasks"
+          }
+        },
+        {
+          "name": "Update Task Status to IN_PROGRESS",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomId\": 1,\n  \"reservationId\": null,\n  \"taskDate\": \"2026-12-20\",\n  \"taskType\": \"ROUTINE_CLEANING\",\n  \"assignedTo\": \"Meena Rao\",\n  \"taskStatus\": \"IN_PROGRESS\",\n  \"remarks\": \"Cleaning started.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/housekeeping-tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Complete Task (Room Becomes READY)",
+          "request": { "method": "PUT", "url": "{{baseUrl}}/api/housekeeping-tasks/{{taskId}}/complete" }
+        },
+        {
+          "name": "Delete Task",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/housekeeping-tasks/{{taskId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Validation Rejection Tests",
+      "item": [
+        {
+          "name": "Invalid Guest Email & Missing Name (Expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"\",\n  \"phone\": \"123\",\n  \"email\": \"not-an-email\",\n  \"address\": \"\",\n  \"identityType\": \"PASSPORT\",\n  \"identityReference\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/api/guests"
+          }
+        },
+        {
+          "name": "Invalid Reservation Dates checkOut <= checkIn (Expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guestId\": 1,\n  \"roomId\": 1,\n  \"checkInDate\": \"2026-12-28\",\n  \"checkOutDate\": \"2026-12-25\",\n  \"guestCount\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations"
+          }
+        }
+      ]
+    }
+  ]
+}
